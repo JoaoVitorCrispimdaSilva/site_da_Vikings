@@ -192,3 +192,30 @@ dialog input, dialog select { padding: 10px; background: #080808; color: var(--w
   .toolbar { flex-direction: column; align-items: stretch; }
   footer { flex-direction: column; gap: 10px; }
 }
+
+.sort-box { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .8rem; font-weight: 600; }
+.sort-box select { padding: 9px 10px; background: var(--black-2); color: var(--white); border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.toolbar { margin-bottom: 18px; }
+
+.leaders { margin-bottom: 26px; border: 1px solid var(--line); border-radius: 8px; background: var(--black-2); }
+.leaders summary { cursor: pointer; padding: 14px 18px; font: 600 1.1rem Oswald; text-transform: uppercase; color: var(--yellow); }
+.leader-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; padding: 0 18px 18px; }
+.leader { border: 1px solid var(--line); border-radius: 6px; padding: 10px; background: #0b0b0b; }
+.leader button { background: none; border: 0; color: var(--yellow); font: 700 .95rem Oswald; text-transform: uppercase; cursor: pointer; padding: 0 0 6px; }
+.leader button:hover, .leader button.on { text-decoration: underline; }
+.leader ul { list-style: none; margin: 0; padding: 0; font-size: .85rem; }
+.leader li { display: flex; gap: 6px; align-items: center; padding: 3px 0; }
+.leader li b { margin-left: auto; color: var(--yellow); font-family: Oswald; }
+.leader .none { color: var(--muted); }
+
+.medals { display: flex; gap: 12px; margin-top: 8px; font-size: .85rem; font-weight: 700; }
+.stat-grid .top1 { box-shadow: inset 0 3px 0 #ffd24a; }
+.stat-grid .top2 { box-shadow: inset 0 3px 0 #c9d1d9; }
+.stat-grid .top3 { box-shadow: inset 0 3px 0 #cd7f32; }
+.rank-badge { position: absolute; top: 10px; right: 10px; padding: 4px 11px; border-radius: 4px; font: 700 1rem Oswald; background: rgba(8,8,8,.85); color: var(--white); }
+.rank-badge.r1 { background: #ffd24a; color: #080808; }
+.rank-badge.r2 { background: #c9d1d9; color: #080808; }
+.rank-badge.r3 { background: #cd7f32; color: #080808; }
+.podium1 { border-color: #ffd24a; box-shadow: 0 0 24px rgba(255,210,74,.18); }
+.podium2 { border-color: #c9d1d9; }
+.podium3 { border-color: #cd7f32; }

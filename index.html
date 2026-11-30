@@ -68,12 +68,18 @@
 
       <div class="toolbar">
         <div class="tabs" id="tabs"></div>
+        <label class="sort-box">Ranking por <select id="sortBy"></select></label>
         <div class="admin-actions">
           <button class="btn-sm" id="btnAdd" hidden>+ Novo card</button>
           <button class="btn-sm ghost" id="btnExport" hidden>Exportar dados</button>
           <button class="btn-sm ghost" id="btnLogin">Entrar como admin</button>
         </div>
       </div>
+
+      <details class="leaders" open>
+        <summary>🏆 Top 3 por estatística</summary>
+        <div class="leader-grid" id="leaders"></div>
+      </details>
 
       <div class="cards" id="cardList"></div>
     </section>
