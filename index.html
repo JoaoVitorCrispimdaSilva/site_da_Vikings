@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VIKINGS — X1 da Vikings</title>
-  <meta name="description" content="VIKINGS — portal da guilda e X1 da Vikings.">
+  <title>VIKINGS — Guilda de Free Fire</title>
+  <meta name="description" content="VIKINGS — portal da guilda: xtreinos, camps e cards de desempenho.">
+  <link rel="icon" href="logo.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#inicio">VIKINGS</a>
+    <a class="brand" href="#inicio"><img src="logo.png" alt="">VIKINGS</a>
     <nav>
-      <a href="#x1">X1</a>
-      <a href="#regras">Regras</a>
-      <a href="#hall">Hall</a>
+      <a href="#xtreinos">Xtreinos</a>
+      <a href="#camps">Camps</a>
+      <a href="#cards">Cards</a>
     </nav>
   </header>
 
@@ -22,68 +23,104 @@
       <div class="hero-content">
         <span class="eyebrow">GUILDA VIKINGS</span>
         <h1>UMA GUILDA.<br><span>UMA BATALHA.</span></h1>
-        <p>Prepare a mira. Escreva seu nome na história.</p>
-        <a class="btn" href="#x1">⚔️ X1 DA VIKINGS</a>
+        <p>Treinamos juntos, competimos juntos e mostramos o desempenho de cada guerreiro.</p>
+        <a class="btn" href="#cards">Ver cards dos jogadores</a>
       </div>
-      <div class="hero-rune">ᚠ ᚱ ᛟ</div>
+      <img class="hero-logo" src="logo.png" alt="Logo da guilda VKS">
     </section>
 
-    <section id="x1" class="section">
+    <section id="xtreinos" class="section">
       <div class="section-heading">
-        <span class="eyebrow">1ª EDIÇÃO</span>
-        <h2>⚔️ X1 DA VIKINGS</h2>
-        <p>Disputa pelo título de <strong>Campeão de Valhalla</strong>.</p>
+        <span class="eyebrow">TREINO</span>
+        <h2>Xtreinos</h2>
+        <p>De vez em quando a guilda promove xtreinos para manter todo mundo afiado.</p>
       </div>
-
-      <div class="stats">
-        <div><strong>6</strong><span>Guerreiros</span></div>
-        <div><strong>2</strong><span>Grupos</span></div>
-        <div><strong>6</strong><span>Rounds para vencer</span></div>
-      </div>
-
-      <h3>Fase de grupos</h3>
-      <div class="groups" id="groups"></div>
-
-      <h3>Últimos confrontos</h3>
-      <div class="matches" id="matches"></div>
-
-      <h3>Chave do campeonato</h3>
-      <div class="bracket" id="bracket"></div>
-    </section>
-
-    <section id="regras" class="section dark-section">
-      <div class="section-heading">
-        <span class="eyebrow">REGULAMENTO</span>
-        <h2>📜 Regras da batalha</h2>
-      </div>
-      <div class="rules-grid">
-        <article><b>🏆 Formato</b><p>6 participantes divididos em 2 grupos de 3. Cada jogador enfrenta os outros do próprio grupo.</p></article>
-        <article><b>⚔️ Confrontos</b><p>Contra Squad Personalizado. O mapa é sorteado antes de cada confronto.</p></article>
-        <article><b>🔢 Rounds</b><p>Até 11 rounds. O primeiro jogador a vencer 6 rounds vence o confronto.</p></article>
-        <article><b>🔫 Liberado</b><p>Todas as armas, habilidades, pets, itens e munição infinita.</p></article>
-        <article><b>🧊 Parede de Gel</b><p>A Parede de Gel não será infinita.</p></article>
-        <article><b>🟰 Desempate</b><p>Confronto direto → saldo de rounds → X1 de desempate.</p></article>
+      <div class="info-grid">
+        <article><b>4x4 entre as lines</b><p>O formato principal: as lines da guilda se enfrentam em partidas 4x4 para treinar rotação, comunicação e trabalho em equipe.</p></article>
+        <article><b>X1 entre membros</b><p>Duelos individuais entre os membros para evoluir mira, movimentação e controle de pressão.</p></article>
+        <article><b>Treinos recreativos</b><p>Também rolam outros formatos descontraídos, com regras diferentes, para treinar e se divertir ao mesmo tempo.</p></article>
       </div>
     </section>
 
-    <section id="hall" class="section hall">
+    <section id="camps" class="section dark-section">
+      <div class="inner">
+        <div class="section-heading">
+          <span class="eyebrow">COMPETIÇÃO</span>
+          <h2>Camps</h2>
+          <p>A VIKINGS participa de alguns campeonatos (camps) de tempos em tempos.</p>
+        </div>
+        <div class="camp-card">
+          <h3>Xtreino da organização Império</h3>
+          <p>No momento, estamos participando do xtreino da organização <strong>Império</strong>, que reúne times da <strong>série C até a série A</strong>.</p>
+          <div class="series">
+            <span>Série C</span><span>Série B</span><span>Série A</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cards" class="section">
       <div class="section-heading">
-        <span class="eyebrow">HISTÓRIA</span>
-        <h2>🏛️ Hall de Valhalla</h2>
-        <p>Os nomes de quem conquistou o título.</p>
+        <span class="eyebrow">DESEMPENHO</span>
+        <h2>Cards dos jogadores</h2>
+        <p>Estatísticas por modo. O card <strong>Geral</strong> é a média de todos os modos.</p>
       </div>
-      <div class="hall-card">
-        <span>👑 1ª EDIÇÃO</span>
-        <strong>Aguardando campeão...</strong>
-        <small>O próximo Campeão de Valhalla será registrado aqui.</small>
+
+      <div class="toolbar">
+        <div class="tabs" id="tabs"></div>
+        <div class="admin-actions">
+          <button class="btn-sm" id="btnAdd" hidden>+ Novo card</button>
+          <button class="btn-sm ghost" id="btnExport" hidden>Exportar dados</button>
+          <button class="btn-sm ghost" id="btnLogin">Entrar como admin</button>
+        </div>
       </div>
+
+      <div class="cards" id="cardList"></div>
     </section>
   </main>
 
   <footer>
     <strong>VIKINGS</strong>
-    <span>⚔️ 6 GUERREIROS. 1 CAMPEÃO.</span>
+    <span>6 GUERREIROS. 1 CAMPEÃO.</span>
   </footer>
+
+  <dialog id="loginDialog">
+    <form method="dialog" id="loginForm">
+      <h3>Acesso de administrador</h3>
+      <label>Senha<input type="password" id="pass" autocomplete="current-password" required></label>
+      <p class="err" id="loginErr" hidden>Senha incorreta.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-sm ghost" data-close>Cancelar</button>
+        <button class="btn-sm" value="ok">Entrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="cardDialog">
+    <form id="cardForm">
+      <h3 id="cardFormTitle">Novo card</h3>
+      <div class="form-grid">
+        <label class="full">Nome do jogador<input name="name" required maxlength="24"></label>
+        <label class="full">Modo
+          <select name="mode"><option>4x4</option><option>Xtreinos</option><option>Camps</option></select>
+        </label>
+        <label class="full">Foto<input type="file" id="photo" accept="image/*"></label>
+        <label>K (kills)<input type="number" name="k" min="0" step="any" value="0"></label>
+        <label>D (mortes)<input type="number" name="d" min="0" step="any" value="0"></label>
+        <label>A (assist.)<input type="number" name="a" min="0" step="any" value="0"></label>
+        <label>DMG<input type="number" name="dmg" min="0" step="any" value="0"></label>
+        <label>Dano real<input type="number" name="real" min="0" step="any" value="0"></label>
+        <label>Derrubados<input type="number" name="down" min="0" step="any" value="0"></label>
+        <label>Cura<input type="number" name="heal" min="0" step="any" value="0"></label>
+        <label>Levantados<input type="number" name="revive" min="0" step="any" value="0"></label>
+        <label>%HS<input type="number" name="hs" min="0" max="100" step="any" value="0"></label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn-sm ghost" data-close>Cancelar</button>
+        <button class="btn-sm">Salvar card</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="script.js"></script>
 </body>
