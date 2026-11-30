@@ -63,7 +63,7 @@
       <div class="section-heading">
         <span class="eyebrow">DESEMPENHO</span>
         <h2>Cards dos jogadores</h2>
-        <p>Estatísticas por modo. O card <strong>Geral</strong> é a média de todos os modos.</p>
+        <p>Médias por partida em cada modo. O card <strong>Geral</strong> reúne as partidas de todos os modos.</p>
       </div>
 
       <div class="toolbar">
@@ -105,19 +105,22 @@
           <select name="mode"><option>4x4</option><option>Xtreinos</option><option>Camps</option></select>
         </label>
         <label class="full">Foto<input type="file" id="photo" accept="image/*"></label>
-        <label>K (kills)<input type="number" name="k" min="0" step="any" value="0"></label>
-        <label>D (mortes)<input type="number" name="d" min="0" step="any" value="0"></label>
-        <label>A (assist.)<input type="number" name="a" min="0" step="any" value="0"></label>
-        <label>DMG<input type="number" name="dmg" min="0" step="any" value="0"></label>
-        <label>Dano real<input type="number" name="real" min="0" step="any" value="0"></label>
-        <label>Derrubados<input type="number" name="down" min="0" step="any" value="0"></label>
-        <label>Cura<input type="number" name="heal" min="0" step="any" value="0"></label>
-        <label>Levantados<input type="number" name="revive" min="0" step="any" value="0"></label>
-        <label>%HS<input type="number" name="hs" min="0" max="100" step="any" value="0"></label>
-      </div>
+        </div>
       <div class="dialog-actions">
         <button type="button" class="btn-sm ghost" data-close>Cancelar</button>
         <button class="btn-sm">Salvar card</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="matchDialog">
+    <form id="matchForm">
+      <h3 id="matchTitle">Nova partida</h3>
+      <p class="hint">Preencha os números desta partida. A média do card é atualizada automaticamente.</p>
+      <div class="form-grid" id="matchFields"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn-sm ghost" data-close>Cancelar</button>
+        <button class="btn-sm">Salvar partida</button>
       </div>
     </form>
   </dialog>

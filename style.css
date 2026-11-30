@@ -154,6 +154,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .player-photo { position: relative; aspect-ratio: 1; background: #1a1a1a; }
 .player-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .no-photo { height: 100%; display: grid; place-items: center; font: 700 5rem Oswald; color: var(--yellow); }
+.match-count { position: absolute; bottom: 10px; right: 10px; padding: 4px 10px; background: rgba(8,8,8,.85); color: var(--yellow); font-weight: 700; font-size: .75rem; border-radius: 4px; }
+.hint { color: var(--muted); font-size: .85rem; margin: -8px 0 16px; }
+.btn-sm:disabled { opacity: .4; cursor: not-allowed; }
 .mode-tag { position: absolute; top: 10px; left: 10px; padding: 4px 10px; background: var(--yellow); color: #080808; font-weight: 800; font-size: .75rem; border-radius: 4px; }
 .player-body { padding: 16px; }
 .player-body h4 { margin: 0; font: 700 1.5rem Oswald; text-transform: uppercase; }
@@ -162,7 +165,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .stat-grid div { background: var(--black-2); padding: 9px 10px; }
 .stat-grid span { display: block; color: var(--muted); font-size: .68rem; }
 .stat-grid strong { color: var(--yellow); font: 700 1.05rem Oswald; }
-.card-admin { display: flex; gap: 8px; margin-top: 14px; }
+.card-admin { display: flex; gap: 8px; margin-top: 10px; }
+.stat-grid + .card-admin { margin-top: 14px; }
 .card-admin .btn-sm { flex: 1; padding: 8px; }
 .empty { color: var(--muted); grid-column: 1 / -1; }
 

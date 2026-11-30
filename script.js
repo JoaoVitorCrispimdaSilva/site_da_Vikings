@@ -11,7 +11,7 @@ const ADMIN_HASH = "2um042";
 // Cards que aparecem para TODOS os visitantes.
 // Depois de criar cards, clique em "Exportar dados" e cole o resultado aqui.
 const DEFAULT_CARDS = [
-  // { id: "1", name: "João", mode: "4x4", photo: "", k: 10, d: 4, a: 3, dmg: 2500, real: 2100, down: 8, heal: 0, revive: 1, hs: 45 }
+  // { id: "1", name: "João", mode: "4x4", photo: "", matches: [ { k: 10, d: 4, a: 3, dmg: 2500, real: 2100, down: 8, heal: 0, revive: 1, hs: 45 } ] }
 ];
 
 const STORAGE_KEY = "vks_cards";
@@ -27,6 +27,20 @@ function hashSenha(s) {
   return x.toString(36);
 }
 
+// Cards antigos (sem partidas) viram um card com 1 partida
+function norm(c) {
+  if (!c.matches) {
+    const m = {}; STATS.forEach(([k]) => { m[k] = +c[k] || 0; delete c[k]; });
+    c.matches = [m];
+  }
+  return c;
+}
+function avg(matches) {
+  const r = {};
+  STATS.forEach(([k]) => r[k] = matches.length ? matches.reduce((t, m) => t + (+m[k] || 0), 0) / matches.length : 0);
+  return r;
+}
+
 // ---------- Estado ----------
 let cards = load();
 let activeMode = "Geral";
@@ -37,9 +51,9 @@ let photoData = "";
 function load() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) return JSON.parse(saved);
+    if (saved) return JSON.parse(saved).map(norm);
   } catch (e) {}
-  return DEFAULT_CARDS.slice();
+  return DEFAULT_CARDS.map(norm);
 }
 function save() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cards)); } catch (e) {
@@ -54,12 +68,11 @@ const $ = id => document.getElementById(id);
 function generalCards() {
   const byName = {};
   cards.forEach(c => (byName[c.name.trim().toLowerCase()] ||= []).push(c));
-  return Object.values(byName).map(list => {
-    const avg = { id: "g-" + list[0].id, name: list[0].name, mode: "Geral", count: list.length,
-      photo: (list.find(c => c.photo) || {}).photo || "" };
-    STATS.forEach(([key]) => avg[key] = list.reduce((t, c) => t + (+c[key] || 0), 0) / list.length);
-    return avg;
-  });
+  return Object.values(byName).map(list => ({
+    id: "g-" + list[0].id, name: list[0].name, mode: "Geral",
+    photo: (list.find(c => c.photo) || {}).photo || "",
+    matches: list.flatMap(c => c.matches)
+  }));
 }
 
 // ---------- Renderização ----------
@@ -70,20 +83,24 @@ function renderTabs() {
 
 function cardHTML(c) {
   const general = c.mode === "Geral";
+  const n = c.matches.length, m = avg(c.matches);
   const photo = c.photo
     ? `<img src="${c.photo}" alt="Foto de ${esc(c.name)}">`
     : `<div class="no-photo">${esc(c.name.charAt(0).toUpperCase())}</div>`;
   const stats = STATS.map(([key, label]) =>
-    `<div><span>${label}</span><strong>${fmt(+c[key] || 0)}</strong></div>`).join("");
-  const kd = (+c.d) ? (c.k / c.d) : c.k;
+    `<div><span>${label}</span><strong>${fmt(Math.round(m[key] * 10) / 10)}</strong></div>`).join("");
+  const kd = m.d ? m.k / m.d : m.k;
   return `
     <article class="player-card">
-      <div class="player-photo">${photo}<span class="mode-tag">${c.mode}</span></div>
+      <div class="player-photo">${photo}<span class="mode-tag">${c.mode}</span><span class="match-count">${n} ${n === 1 ? "partida" : "partidas"}</span></div>
       <div class="player-body">
         <h4>${esc(c.name)}</h4>
-        <small>${general ? `Média de ${c.count} ${c.count === 1 ? "card" : "cards"} · ` : ""}K/D ${fmt(Math.round(kd * 100) / 100)}</small>
+        <small>Médias por partida · K/D ${fmt(Math.round(kd * 100) / 100)}</small>
         <div class="stat-grid">${stats}</div>
         ${isAdmin && !general ? `<div class="card-admin">
+          <button class="btn-sm" data-match="${c.id}">+ Partida</button>
+          <button class="btn-sm ghost" data-undo="${c.id}" ${n ? "" : "disabled"}>Desfazer última</button></div>
+          <div class="card-admin">
           <button class="btn-sm ghost" data-edit="${c.id}">Editar</button>
           <button class="btn-sm danger" data-del="${c.id}">Excluir</button></div>` : ""}
       </div>
@@ -133,7 +150,6 @@ function openForm(card) {
   $("cardFormTitle").textContent = card ? "Editar card" : "Novo card";
   f.mode.value = card ? card.mode : (activeMode === "Geral" ? "4x4" : activeMode);
   f.name.value = card ? card.name : "";
-  STATS.forEach(([key]) => f[key].value = card ? card[key] : 0);
   $("cardDialog").showModal();
 }
 $("btnAdd").onclick = () => openForm(null);
@@ -159,11 +175,10 @@ $("cardForm").addEventListener("submit", e => {
   if (!isAdmin) return;
   const f = e.target;
   const data = { name: f.name.value.trim(), mode: f.mode.value, photo: photoData };
-  STATS.forEach(([key]) => data[key] = Math.max(0, parseFloat(f[key].value) || 0));
   if (editingId) {
     cards = cards.map(c => c.id === editingId ? { ...c, ...data } : c);
   } else {
-    cards.push({ id: Date.now().toString(36), ...data });
+    cards.push({ id: Date.now().toString(36), ...data, matches: [] });
   }
   save();
   activeMode = data.mode;
@@ -174,10 +189,38 @@ $("cardForm").addEventListener("submit", e => {
 $("cardList").addEventListener("click", e => {
   if (!isAdmin) return;
   const ed = e.target.closest("[data-edit]"), del = e.target.closest("[data-del]");
+  const mt = e.target.closest("[data-match]"), un = e.target.closest("[data-undo]");
+  if (mt) openMatch(cards.find(c => c.id === mt.dataset.match));
+  if (un) {
+    const c = cards.find(c => c.id === un.dataset.undo);
+    if (c && c.matches.length && confirm("Remover a última partida de " + c.name + "?")) { c.matches.pop(); save(); render(); }
+  }
   if (ed) openForm(cards.find(c => c.id === ed.dataset.edit));
   if (del && confirm("Excluir este card?")) {
     cards = cards.filter(c => c.id !== del.dataset.del); save(); render();
   }
+});
+
+// ---------- Partidas ----------
+let matchCardId = null;
+$("matchFields").innerHTML = STATS.map(([k, l]) =>
+  `<label>${l}<input type="number" name="${k}" min="0" ${k === "hs" ? 'max="100"' : ""} step="any" value="0"></label>`).join("");
+function openMatch(card) {
+  matchCardId = card.id;
+  $("matchForm").reset();
+  $("matchTitle").textContent = "Nova partida — " + card.name + " (" + card.mode + ")";
+  $("matchDialog").showModal();
+}
+$("matchForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!isAdmin) return;
+  const c = cards.find(c => c.id === matchCardId);
+  const m = {};
+  STATS.forEach(([k]) => m[k] = Math.max(0, parseFloat(e.target[k].value) || 0));
+  c.matches.push(m);
+  save();
+  $("matchDialog").close();
+  render();
 });
 
 $("btnExport").onclick = () => {
